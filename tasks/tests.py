@@ -55,6 +55,12 @@ class TaskBoardTests(TestCase):
         self.assertIn(self.done_task, context["tasks"])
         self.assertNotIn(self.open_task, context["tasks"])
 
+    def test_open_status_filter_shows_only_open_tasks(self):
+        context = self.get_list_context({"status": "open"})
+
+        self.assertIn(self.open_task, context["tasks"])
+        self.assertNotIn(self.done_task, context["tasks"])
+
     def test_high_priority_tasks_appear_first(self):
         context = self.get_list_context()
 
